@@ -42,7 +42,7 @@ chmod +x install.sh
 sudo ./install.sh
 ```
 
-The script installs the package into an isolated virtual environment at `/opt/dragonrepo/.venv` and links the `dragonrepo` launcher into `/usr/local/bin`. It requires `sudo`, Python 3.9 or newer, and leaves your system Python untouched. Re-run it any time to update.
+The script installs the package into an isolated virtual environment at `/opt/dragonrepo/.venv` and links the `dragonrepo` launcher into `/usr/local/bin`. It requires `sudo`, Python 3.9 or newer, and leaves your system Python untouched. It also adds the shell hook to your own shell rc file (`~/.bashrc`, `~/.zshrc`, or `~/.config/fish/config.fish`) automatically, so new terminals are tracked without any extra setup. Re-run it any time to update.
 
 If you prefer not to install system-wide, install the package directly instead (it still exposes the same `dragonrepo` command):
 
@@ -72,7 +72,7 @@ dragonrepo doctor
 
 ```bash
 dragonrepo start test-lab          # create or resume a project
-eval "$(dragonrepo hook)"          # enable tracking in THIS terminal (auto-detects your shell)
+eval "$(dragonrepo hook)"          # only needed if the installer did not add it to your rc file
 nmap -sV 10.10.10.5                # work normally
 dragonrepo status                  # active project and command count
 dragonrepo generate                # build HTML, Markdown, and JSON reports
@@ -101,11 +101,15 @@ dragonrepo hook fish
 
 Running a hook for a different shell than your current one prints an error instead of silently doing nothing.
 
-To enable it automatically, add the matching line to your shell rc file, for example:
+`install.sh` adds the hook to your shell rc file automatically. If you installed with `pip` instead, add the matching line yourself:
 
 ```bash
-echo 'eval "$(dragonrepo hook zsh)"' >> ~/.zshrc
+echo 'eval "$(dragonrepo hook)"' >> ~/.zshrc   # zsh
+echo 'eval "$(dragonrepo hook)"' >> ~/.bashrc  # bash
+echo 'dragonrepo hook fish | source' >> ~/.config/fish/config.fish  # fish
 ```
+
+A fresh terminal picks the line up; an already-open terminal needs `eval "$(dragonrepo hook)"` once. To undo, remove the `# >>> dragonrepo >>>` block from your rc file.
 
 Only use command tracking for systems and engagements you are authorized to assess.
 
