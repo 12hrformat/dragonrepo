@@ -1,4 +1,4 @@
-# DRAGON Report Generator
+## DRAGON Report Generator
 
 DRAGON Report Generator turns security-assessment workflow activity into ready-to-use reports.
 
